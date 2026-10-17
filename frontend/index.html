@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamGuard | Churn Predictor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">S</span>
+          <span>StreamGuard</span>
+        </a>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Customer health</p>
+        <h1>Predict churn before it happens.</h1>
+        <p class="hero-copy">
+          Enter a customer's account and payment details to get a clear churn
+          risk assessment.
+        </p>
+      </section>
+
+      <section class="content-grid">
+        <form id="prediction-form" class="card form-card">
+          <div class="card-heading">
+            <div>
+              <h2>Customer details</h2>
+              <p>All fields are required for a prediction.</p>
+            </div>
+            <span class="step-label">12 inputs</span>
+          </div>
+
+          <div class="form-section">
+            <h3>Profile</h3>
+            <div class="field-grid">
+              <label>
+                Company size
+                <select name="company_size" required>
+                  <option value="" selected disabled>Select size</option>
+                  <option>small</option>
+                  <option>medium</option>
+                  <option>large</option>
+                </select>
+              </label>
+              <label>
+                Industry
+                <input name="industry" placeholder="e.g. finance" required />
+              </label>
+              <label>
+                Acquisition channel
+                <input
+                  name="acquisition_channel"
+                  placeholder="e.g. referral"
+                  required
+                />
+              </label>
+              <label>
+                Country
+                <input name="country" placeholder="e.g. Germany" required />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Subscription</h3>
+            <div class="field-grid">
+              <label>
+                Plan
+                <select name="plan_name" required>
+                  <option value="" selected disabled>Select plan</option>
+                  <option>Free</option>
+                  <option>Basic</option>
+                  <option>Pro</option>
+                  <option>Premium</option>
+                </select>
+              </label>
+              <label>
+                Billing period
+                <select name="billing_period" required>
+                  <option value="" selected disabled>Select period</option>
+                  <option>monthly</option>
+                  <option>yearly</option>
+                </select>
+              </label>
+              <label>
+                Price
+                <input
+                  name="price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="49.00"
+                  required
+                />
+              </label>
+              <label>
+                Days since last payment
+                <input
+                  name="days_since_last_payment"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="30"
+                  required
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Payment activity</h3>
+            <div class="field-grid">
+              <label>
+                Payment records
+                <input
+                  name="payment_record_count"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="3"
+                  required
+                />
+              </label>
+              <label>
+                Successful payments
+                <input
+                  name="successful_payment_count"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="3"
+                  required
+                />
+              </label>
+              <label>
+                Failed payments
+                <input
+                  name="failed_payment_count"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  required
+                />
+              </label>
+              <label>
+                Total successful payments
+                <input
+                  name="total_successful_payments"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="147.00"
+                  required
+                />
+              </label>
+            </div>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert"></p>
+          <button class="primary-button" type="submit">
+            <span id="button-label">Check churn risk</span>
+            <span id="button-spinner" class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <aside id="result-card" class="card result-card" aria-live="polite">
+          <div class="result-placeholder">
+            <div class="placeholder-icon">↗</div>
+            <h2>Your prediction will appear here</h2>
+            <p>
+              Complete the form to see the customer's estimated churn
+              probability.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <span>Powered by StreamGuard ML</span>
+        <span>Prediction threshold: 10%</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
