@@ -32,7 +32,15 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || "The prediction could not be completed.");
+    if (!response.ok) {
+      const detail =
+        typeof data.detail === "string"
+          ? data.detail
+          : data.detail?.message ||
+            data.detail?.[0]?.msg ||
+            "Please check the entered values.";
+      throw new Error(detail);
+    }
     renderResult(data);
   } catch (error) {
     errorMessage.textContent =
