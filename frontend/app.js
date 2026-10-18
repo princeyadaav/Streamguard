@@ -36,7 +36,13 @@ form.addEventListener("submit", async (event) => {
       const detail =
         typeof data.detail === "string"
           ? data.detail
-          : data.detail?.message ||
+          : data.detail?.invalid_values
+            ? `${data.detail.message} Invalid values: ${Object.entries(
+                data.detail.invalid_values,
+              )
+                .map(([field, value]) => `${field}="${value}"`)
+                .join(", ")}`
+            : data.detail?.message ||
             data.detail?.[0]?.msg ||
             "Please check the entered values.";
       throw new Error(detail);

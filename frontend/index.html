@@ -48,19 +48,32 @@
               </label>
               <label>
                 Industry
-                <input name="industry" placeholder="e.g. finance" required />
+                <select name="industry" required>
+                  <option value="" selected disabled>Select industry</option>
+                  <option>finance</option>
+                  <option>health</option>
+                  <option>retail</option>
+                  <option>tech</option>
+                </select>
               </label>
               <label>
                 Acquisition channel
-                <input
-                  name="acquisition_channel"
-                  placeholder="e.g. referral"
-                  required
-                />
+                <select name="acquisition_channel" required>
+                  <option value="" selected disabled>Select channel</option>
+                  <option>ads</option>
+                  <option>organic</option>
+                  <option>referral</option>
+                </select>
               </label>
               <label>
                 Country
-                <input name="country" placeholder="e.g. Germany" required />
+                <select name="country" required>
+                  <option value="" selected disabled>Select country</option>
+                  <option>Germany</option>
+                  <option>India</option>
+                  <option>UK</option>
+                  <option>US</option>
+                </select>
               </label>
             </div>
           </div>
@@ -83,7 +96,7 @@
                 <select name="billing_period" required>
                   <option value="" selected disabled>Select period</option>
                   <option>monthly</option>
-                  <option>yearly</option>
+                  <option>annual</option>
                 </select>
               </label>
               <label>
