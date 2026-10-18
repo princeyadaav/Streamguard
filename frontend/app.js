@@ -48,15 +48,16 @@ form.addEventListener("submit", async (event) => {
 
 function renderResult(data) {
   const probability = data.churn_probability * 100;
-  const isHighRisk = data.risk_level === "high";
+  const isHighRisk = data.risk_level === "High";
+  const riskClass = `risk-${data.risk_level.toLowerCase()}`;
   resultCard.innerHTML = `
     <div class="result-header">
       <div>
         <p>Prediction result</p>
         <h2>${isHighRisk ? "Customer may churn" : "Customer looks healthy"}</h2>
       </div>
-      <span class="risk-badge ${isHighRisk ? "risk-high" : "risk-low"}">
-        ${isHighRisk ? "High risk" : "Low risk"}
+      <span class="risk-badge ${riskClass}">
+        ${data.risk_level} risk
       </span>
     </div>
     <div class="probability">${probability.toFixed(1)}<span>%</span></div>

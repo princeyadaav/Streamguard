@@ -1,0 +1,73 @@
+{
+  "threshold": 0.11000000000000001,
+  "metrics": {
+    "confusion_matrix": [
+      [
+        1098,
+        1269
+      ],
+      [
+        49,
+        251
+      ]
+    ],
+    "precision": 0.16513157894736843,
+    "recall": 0.8366666666666667,
+    "f1": 0.27582417582417584,
+    "roc_auc": 0.6624214899309957,
+    "pr_auc": 0.16058444156645996,
+    "customers_flagged": 1520,
+    "test_rows": 2667
+  },
+  "training_date": "2026-10-18T03:32:05.142353+00:00",
+  "model_name": "SVM",
+  "feature_columns": [
+    "company_size",
+    "industry",
+    "acquisition_channel",
+    "country",
+    "plan_name",
+    "billing_period",
+    "price",
+    "payment_record_count",
+    "successful_payment_count",
+    "failed_payment_count",
+    "total_successful_payments",
+    "days_since_last_payment"
+  ],
+  "allowed_categories": {
+    "company_size": [
+      "large",
+      "medium",
+      "small"
+    ],
+    "industry": [
+      "finance",
+      "health",
+      "retail",
+      "tech"
+    ],
+    "acquisition_channel": [
+      "ads",
+      "organic",
+      "referral"
+    ],
+    "country": [
+      "Germany",
+      "India",
+      "UK",
+      "US"
+    ],
+    "plan_name": [
+      "Basic",
+      "Free",
+      "Premium",
+      "Pro"
+    ],
+    "billing_period": [
+      "annual",
+      "monthly"
+    ]
+  },
+  "sklearn_version": "1.6.1"
+}

@@ -281,6 +281,10 @@ select:focus {
   color: #21825a;
   background: #ebfaf2;
 }
+.risk-medium {
+  color: #9a6a00;
+  background: #fff8e1;
+}
 .probability {
   margin: 42px 0 8px;
   color: #1b3150;
